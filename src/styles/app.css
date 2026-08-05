@@ -1,0 +1,392 @@
+.app {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px 64px;
+}
+
+/* ---------- Header ---------- */
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 36px 0 20px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.wordmark {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.wordmark h1 {
+  font-size: clamp(28px, 4vw, 38px);
+  color: var(--ledger-green-dark);
+}
+
+.wordmark span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border: 1px solid var(--rule-strong);
+  border-radius: 2px;
+  padding: 3px 6px;
+}
+
+.month-select {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--paper-raised);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+}
+
+/* ---------- Layout grid ---------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 28px;
+  margin-top: 28px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Form card ---------- */
+
+.form-card {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 22px;
+  position: sticky;
+  top: 20px;
+  box-shadow: 0 1px 0 var(--paper-shadow);
+}
+
+.form-card h2 {
+  font-size: 19px;
+  margin-bottom: 4px;
+}
+
+.form-card .hint {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 0 0 18px;
+}
+
+.field {
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.field input,
+.field select {
+  font-family: var(--font-body);
+  font-size: 15px;
+  padding: 9px 10px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--ink);
+}
+
+.field input.num-input {
+  font-family: var(--font-mono);
+}
+
+.type-toggle {
+  display: flex;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.type-toggle button {
+  flex: 1;
+  border: none;
+  background: #fff;
+  padding: 9px 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+
+.type-toggle button.active[data-type="income"] {
+  background: var(--income-green);
+  color: #fff;
+}
+
+.type-toggle button.active[data-type="expense"] {
+  background: var(--expense-red);
+  color: #fff;
+}
+
+.submit-btn {
+  width: 100%;
+  margin-top: 6px;
+  background: var(--ledger-green-dark);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 11px 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+
+.submit-btn:hover {
+  background: var(--ledger-green);
+}
+
+.new-category-toggle {
+  background: none;
+  border: none;
+  color: var(--ledger-green-dark);
+  font-size: 13px;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+  margin-top: -6px;
+  margin-bottom: 14px;
+}
+
+/* ---------- Summary stubs (signature element) ---------- */
+
+.summary-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 560px) {
+  .summary-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stub {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  padding: 20px 20px 26px;
+  position: relative;
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% 92%,
+    95% 100%,
+    88% 90%,
+    81% 100%,
+    74% 90%,
+    67% 100%,
+    60% 90%,
+    53% 100%,
+    46% 90%,
+    39% 100%,
+    32% 90%,
+    25% 100%,
+    18% 90%,
+    11% 100%,
+    4% 90%,
+    0% 100%
+  );
+}
+
+.stub .label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.stub .amount {
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 600;
+}
+
+.stub.income .amount {
+  color: var(--income-green);
+}
+
+.stub.expense .amount {
+  color: var(--expense-red);
+}
+
+.stub.net .amount.positive {
+  color: var(--income-green);
+}
+
+.stub.net .amount.negative {
+  color: var(--expense-red);
+}
+
+/* ---------- Category breakdown ---------- */
+
+.breakdown {
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 28px;
+}
+
+.breakdown h2 {
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 130px 1fr 80px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.bar-row .cat-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+.bar-track {
+  height: 8px;
+  background: var(--rule);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 2px;
+}
+
+.bar-row .bar-amount {
+  text-align: right;
+  color: var(--ink-soft);
+}
+
+.empty-note {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Transaction ledger table ---------- */
+
+.ledger h2 {
+  font-size: 16px;
+  margin-bottom: 14px;
+}
+
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.ledger-table thead th {
+  text-align: left;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border-bottom: 2px solid var(--ink);
+  padding: 0 10px 10px;
+  font-weight: 600;
+}
+
+.ledger-table th.num-col,
+.ledger-table td.num-col {
+  text-align: right;
+}
+
+.ledger-table tbody tr {
+  border-bottom: 1px solid var(--rule);
+}
+
+.ledger-table tbody tr:hover {
+  background: rgba(47, 93, 80, 0.05);
+}
+
+.ledger-table td {
+  padding: 11px 10px;
+  vertical-align: middle;
+}
+
+.cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.amount-cell.expense {
+  color: var(--expense-red);
+}
+
+.amount-cell.income {
+  color: var(--income-green);
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 4px;
+}
+
+.delete-btn:hover {
+  color: var(--expense-red);
+}
+
+.empty-state {
+  padding: 40px 10px;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
